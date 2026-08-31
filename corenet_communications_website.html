@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoreNet Communications | Connected at the Core</title>
+<meta name="description" content="CoreNet Communications — fast, reliable internet connectivity for home and business.">
+<style>
+:root{--navy:#06183d;--blue:#0877ff;--cyan:#39c8ff;--ink:#101a33;--light:#f4f8ff;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--white);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(6,24,61,.94);backdrop-filter:blur(12px);color:white}
+.navbar{height:74px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem}
+.logo{width:42px;height:42px;border:4px solid #fff;border-right-color:transparent;border-radius:50%;display:grid;place-items:center;position:relative}
+.logo:after{content:"";width:16px;height:16px;border:2px solid var(--cyan);border-radius:50%}
+.navlinks{display:flex;gap:28px;align-items:center}
+.navlinks a{opacity:.9}.navlinks a:hover{color:var(--cyan)}
+.btn{display:inline-block;padding:12px 21px;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;font-weight:700;box-shadow:0 10px 30px #0877ff38}
+.hero{padding:150px 0 95px;background:radial-gradient(circle at 75% 30%,#bdeeff 0,#edf7ff 30%,#fff 65%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.eyebrow{color:var(--blue);font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(3rem,6vw,5.5rem);line-height:.98;margin:14px 0 22px;color:var(--navy)}
+h1 span{color:var(--blue)}
+.hero p{font-size:1.15rem;color:#52617b;max-width:600px;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid #d7e3f4;box-shadow:none}
+.network{min-height:390px;border-radius:35px;background:linear-gradient(145deg,#06183d,#0b4db5);position:relative;box-shadow:0 35px 70px #092d6d40;overflow:hidden}
+.network:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#39c8ff55,transparent 34%),linear-gradient(transparent 49%,#ffffff12 50%,transparent 51%);background-size:auto,100% 48px}
+.globe{position:absolute;width:210px;height:210px;border:4px solid #fff;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 55px #39c8ff88}
+.globe:before,.globe:after{content:"";position:absolute;border:2px solid #8ce5ff;border-radius:50%}
+.globe:before{inset:25px 55px}.globe:after{inset:55px 25px;transform:rotate(90deg)}
+.ring{position:absolute;width:280px;height:280px;border:18px solid #168cff;border-right-color:transparent;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-25deg)}
+.signal{position:absolute;height:4px;background:#39c8ff;right:35px;width:120px;border-radius:9px}
+.s1{top:36%}.s2{top:44%;width:165px}.s3{top:52%;width:135px}.s4{top:60%;width:100px}
+section{padding:90px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 45px}.section-head h2{font-size:2.5rem;color:var(--navy);line-height:1.1}.section-head p{color:#68768e;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{padding:30px;border:1px solid #e2eaf5;border-radius:22px;background:#fff;box-shadow:0 15px 40px #092d6d0d;transition:.25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 45px #092d6d1c}
+.icon{width:55px;height:55px;border-radius:16px;background:#e9f5ff;color:var(--blue);display:grid;place-items:center;font-size:1.55rem;margin-bottom:18px}
+.card h3{color:var(--navy);margin-bottom:7px}
+.card p{color:#6a7890}
+.plans{background:var(--light)}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.plan{background:#fff;border-radius:24px;padding:30px;border:1px solid #dce7f5}
+.plan.featured{border:2px solid var(--blue);transform:scale(1.03);box-shadow:0 20px 55px #0877ff1f}
+.plan small{color:var(--blue);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.plan h3{font-size:1.55rem;margin:7px 0}.price{font-size:2.6rem;font-weight:900;color:var(--navy)}.price span{font-size:1rem;color:#718096;font-weight:500}
+.plan ul{list-style:none;margin:20px 0}.plan li{padding:7px 0;color:#58677f}.plan li:before{content:"✓";color:var(--blue);font-weight:900;margin-right:9px}
+.contact{background:var(--navy);color:white}.contact .section-head h2{color:white}.contact .section-head p{color:#b9c8e4}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact-info{display:grid;gap:14px}.contact-item{padding:18px 20px;background:#ffffff0b;border:1px solid #ffffff14;border-radius:16px}
+.contact-item b{display:block;color:#7edfff}.contact-form{background:#fff;color:var(--ink);padding:28px;border-radius:22px}
+input,textarea{width:100%;padding:13px 14px;margin:7px 0 12px;border:1px solid #d8e2ef;border-radius:10px;font:inherit}textarea{min-height:120px;resize:vertical}
+footer{background:#03102a;color:#9eacc5;text-align:center;padding:24px}.footer-brand{color:#fff;font-weight:800}
+@media(max-width:800px){.navlinks{display:none}.hero-grid,.contact-grid{grid-template-columns:1fr}.cards,.plan-grid{grid-template-columns:1fr}.plan.featured{transform:none}.network{min-height:300px}section{padding:65px 0}}
+</style>
+</head>
+<body>
+<nav><div class="container navbar">
+  <a class="brand" href="#"><span class="logo"></span> CoreNet Communications</a>
+  <div class="navlinks"><a href="#services">Services</a><a href="#plans">Plans</a><a href="#contact">Contact</a><a class="btn" href="#contact">Get Connected</a></div>
+</div></nav>
+
+<header class="hero">
+<div class="container hero-grid">
+  <div>
+    <div class="eyebrow">CoreNet Communications</div>
+    <h1>Connected at the <span>Core.</span></h1>
+    <p>Fast, reliable connectivity designed to keep your home, business, entertainment, and digital life moving.</p>
+    <div class="hero-actions"><a class="btn" href="#plans">View Internet Plans</a><a class="btn alt" href="#contact">Contact Us</a></div>
+  </div>
+  <div class="network" aria-label="CoreNet network graphic">
+    <div class="ring"></div><div class="globe"></div>
+    <div class="signal s1"></div><div class="signal s2"></div><div class="signal s3"></div><div class="signal s4"></div>
+  </div>
+</div>
+</header>
+
+<section id="services"><div class="container">
+<div class="section-head"><h2>Our Tagline. Our Promise.</h2><p>Technology and support built around a simple goal: keeping you connected.</p></div>
+<div class="cards">
+<div class="card"><div class="icon">⌁</div><h3>Connected at the Core.</h3><p>A dependable connection at the heart of your everyday digital experience.</p></div>
+<div class="card"><div class="icon">◉</div><h3>Your Connection. Our Core.</h3><p>We put reliable service and customer experience at the center of what we do.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>Powering Your Digital World.</h3><p>Stay productive, entertained, and connected across all your devices.</p></div>
+<div class="card"><div class="icon">◔</div><h3>Fast. Reliable. Connected.</h3><p>Performance-focused internet for streaming, gaming, work, and communication.</p></div>
+<div class="card"><div class="icon">◎</div><h3>Connecting What Matters.</h3><p>Bring your people, devices, ideas, and business together.</p></div>
+<div class="card"><div class="icon">24</div><h3>Customer Support</h3><p>Need help? Reach CoreNet at <strong>09275185758</strong>.</p></div>
+</div></div></section>
+
+<section class="plans" id="plans"><div class="container">
+<div class="section-head"><h2>Internet Plans</h2><p>Choose a plan that fits your connection needs. Plans shown are sample packages and can be customized.</p></div>
+<div class="plan-grid">
+<div class="plan"><small>Starter</small><h3>Core 1 Price 599</h3><div class="price">5 Mbps <span>speed</span></div><ul><li>Unlimited data</li><li>Home Wi-Fi ready</li><li>Standard support</li></ul><a class="btn" href="#contact">Inquire Now</a></div>
+<div class="plan featured"><small>Popular</small><h3>Core 2 Price 999</h3><div class="price">10 Mbps <span>speed</span></div><ul><li>Unlimited data</li><li>Great for streaming & gaming</li><li>Priority support</li></ul><a class="btn" href="#contact">Inquire Now</a></div>
+<div class="plan"><small>Power</small><h3>Core 3 Price 1,500</h3><div class="price">15 Mbps <span>speed</span></div><ul><li>Unlimited data</li><li>Multi-device households</li><li>Business-ready performance</li></ul><a class="btn" href="#contact">Inquire Now</a></div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="container">
+<div class="section-head"><h2>Let's Get You Connected</h2><p>Reach out to CoreNet Communications for installation, plans, and service inquiries.</p></div>
+<div class="contact-grid">
+<div class="contact-info">
+<div class="contact-item"><b>Phone</b>09275185758</div>
+<div class="contact-item"><b>Email</b>Operatingsystemms@gmail.com</div>
+<div class="contact-item"><b>Website</b>www.corenet.com.ph</div>
+<div class="contact-item"><b>Facebook</b>CoreNet Communications</div>
+</div>
+<form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! CoreNet Communications will contact you soon.');">
+<label>Name</label><input required placeholder="Your name">
+<label>Phone or Email</label><input required placeholder="How can we reach you?">
+<label>Message</label><textarea required placeholder="Tell us what you need..."></textarea>
+<button class="btn" type="submit" style="border:0;cursor:pointer;width:100%">Send Inquiry</button>
+</form>
+</div></div></section>
+
+<footer><div class="footer-brand">CoreNet Communications</div><div>Connected at the Core. • Fast. Reliable. Connected.</div><div>© 2026 CoreNet Communications. All rights reserved.</div></footer>
+</body>
+</html>
